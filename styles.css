@@ -283,3 +283,110 @@ main {
   color: #94a3b8;
   font-size: 0.85rem;
 }
+/* Everyday Market custom pink design */
+
+body {
+  background: #fff5f8;
+  color: #632c43;
+}
+
+.site-header {
+  background: #a83e68;
+  color: white;
+}
+
+.brand {
+  font-size: 1.6rem;
+  letter-spacing: 0.5px;
+}
+
+.hero {
+  background: #fce4ec;
+  border: 1px solid #f3c6d7;
+  border-radius: 16px;
+  padding: 3rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-label {
+  color: #a83e68;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.hero h2 {
+  color: #632c43;
+  font-size: 2.2rem;
+  margin: 0.5rem 0;
+}
+
+.hero p {
+  max-width: 600px;
+}
+
+.product-card {
+  background: white;
+  border: 1px solid #f3c6d7;
+  border-radius: 14px;
+  padding: 1.25rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  box-shadow: 0 8px 20px rgba(168, 62, 104, 0.15);
+  transform: translateY(-4px);
+}
+
+.cart-toggle,
+.add-to-cart-btn {
+  background: #a83e68;
+  color: white;
+  border-radius: 8px;
+}
+
+.cart-toggle:hover,
+.add-to-cart-btn:hover:not(:disabled) {
+  background: #873050;
+}
+
+.add-to-cart-btn:disabled {
+  background: #d9c6ce;
+  color: #632c43;
+}
+
+.controls,
+.cart-panel {
+  background: white;
+  border-color: #f3c6d7;
+  border-radius: 14px;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid #e8b5c8;
+  border-radius: 8px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #c65c85;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding: 1.5rem;
+  }
+
+  .hero h2 {
+    font-size: 1.6rem;
+  }
+
+  .product-card {
+    width: 100%;
+    flex-basis: 100%;
+  }
+}
