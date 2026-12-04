@@ -152,16 +152,23 @@ async function loadProducts() {
 
 // Populate the category dropdown
 function populateCategoryFilter(list) {
+  categoryFilter.innerHTML =
+    '<option value="all">All Categories</option>';
+
   const categories = [
     ...new Set(list.map((p) => p.category))
-  ];
+  ].sort();
 
   categories.forEach((cat) => {
     const option = document.createElement("option");
 
     option.value = cat;
-    option.textContent =
-      cat.charAt(0).toUpperCase() + cat.slice(1);
+    option.textContent = cat
+      .split("-")
+      .map((word) =>
+        word.charAt(0).toUpperCase() + word.slice(1)
+      )
+      .join(" ");
 
     categoryFilter.appendChild(option);
   });
@@ -200,7 +207,8 @@ function getVisibleProducts() {
 // Render product cards
 function renderProducts(list) {
   productGrid.innerHTML = "";
-
+  document.querySelector("#product-count").textContent =
+    `Showing ${list.length} of ${products.length} products`;
   if (list.length === 0) {
     productGrid.innerHTML =
       "<p>No products match this filter.</p>";
@@ -375,4 +383,15 @@ checkoutForm.addEventListener("submit", (event) => {
 
 // Initialize the storefront
 loadProducts();
+// Reset category and price filters
+document.querySelector("#reset-filters")
+  .addEventListener("click", () => {
+    currentCategory = "all";
+    currentSort = "default";
+
+    categoryFilter.value = "all";
+    sortSelect.value = "default";
+
+    renderProducts(getVisibleProducts());
+  });
 cart.render();

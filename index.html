@@ -26,22 +26,31 @@
   <p>Explore our products, discover new favorites, and shop our latest deals.</p>
 </section>
 
-    <section class="controls" aria-label="Filter and sort products">
-      <div class="control-group">
-        <label for="category-filter">Category</label>
-        <select id="category-filter">
-          <option value="all">All categories</option>
-        </select>
-      </div>
-      <div class="control-group">
-        <label for="sort-select">Sort by price</label>
-        <select id="sort-select">
-          <option value="default">Default order</option>
-          <option value="asc">Price: Low to High</option>
-          <option value="desc">Price: High to Low</option>
-        </select>
-      </div>
-    </section>
+<section class="controls" aria-label="Filter and sort products">
+
+  <div class="control-group">
+    <label for="category-filter">Category</label>
+    <select id="category-filter">
+      <option value="all">All categories</option>
+    </select>
+  </div>
+
+  <div class="control-group">
+    <label for="sort-select">Sort by price</label>
+    <select id="sort-select">
+      <option value="default">Default order</option>
+      <option value="asc">Price: Low to High</option>
+      <option value="desc">Price: High to Low</option>
+    </select>
+  </div>
+
+  <button id="reset-filters" type="button">
+    Reset Filters
+  </button>
+
+  <p id="product-count" aria-live="polite"></p>
+
+</section>
 
     <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
 
