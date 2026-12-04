@@ -447,3 +447,43 @@ textarea:focus {
   font-size: 0.9rem;
   margin: 10px 0;
 }
+
+/* Checkout confirmation and validation */
+
+.checkout-message {
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.checkout-message:empty {
+  display: none;
+}
+
+.checkout-error {
+  background: #ffe4e9;
+  color: #a12645;
+  border: 1px solid #efb2c1;
+}
+
+.checkout-success {
+  background: #e7f4e9;
+  color: #28623a;
+  border: 1px solid #b9ddc1;
+}
+
+#checkout-form button[type="submit"] {
+  background: #a83e68;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#checkout-form button[type="submit"]:hover {
+  background: #873050;
+}

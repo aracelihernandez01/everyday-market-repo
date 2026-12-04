@@ -374,11 +374,58 @@ document.querySelector("#cart-toggle")
   });
 
 // Checkout form
+// Checkout form validation and order confirmation
+checkoutForm.noValidate = true;
+
 checkoutForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  // Checkout validation and confirmation
-  // will be implemented in the final commit.
+  // Prevent checkout when the cart is empty
+  if (cart.items.length === 0) {
+    checkoutMessage.textContent =
+      "Your cart is empty. Please add products before checking out.";
+
+    checkoutMessage.className =
+      "checkout-message checkout-error";
+
+    return;
+  }
+
+  // Validate the required checkout fields
+  const requiredFields =
+    checkoutForm.querySelectorAll("[required]");
+
+  const hasEmptyFields = Array.from(requiredFields).some(
+    (field) => field.value.trim() === ""
+  );
+
+  if (hasEmptyFields || !checkoutForm.checkValidity()) {
+    checkoutMessage.textContent =
+      "Please complete all required fields and enter a valid email address.";
+
+    checkoutMessage.className =
+      "checkout-message checkout-error";
+
+    checkoutForm.reportValidity();
+
+    return;
+  }
+
+  // Calculate the final order details
+  const itemCount = cart.getItemCount();
+  const total = cart.getTotal().toFixed(2);
+
+  // Display order confirmation
+  checkoutMessage.textContent =
+    `Thank you for shopping with Everyday Market! Your order of ${itemCount} item(s), totaling $${total}, has been placed successfully.`;
+
+  checkoutMessage.className =
+    "checkout-message checkout-success";
+
+  // Clear the cart and reset the checkout form
+  cart.items = [];
+  cart.render();
+  checkoutForm.reset();
 });
 
 // Initialize the storefront
@@ -394,4 +441,7 @@ document.querySelector("#reset-filters")
 
     renderProducts(getVisibleProducts());
   });
+cart.render();
+
+loadProducts();
 cart.render();
