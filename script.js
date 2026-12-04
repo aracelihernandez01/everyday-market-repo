@@ -1,3 +1,4 @@
+// Araceli Hernandez - Final (Capstone) Lab Project
 /* =========================================================================
    Mini Store — STARTER FILES
    Web Development I — Capstone Project
@@ -27,9 +28,10 @@
    top of the real data, using product ids you can see by opening
    https://dummyjson.com/products yourself in a browser tab. */
 const demoOverrides = {
-  1: { onSale: true, salePrice: 89.99 },
+  1: { onSale: true, salePrice: 6.99 },
+  2: { onSale: true, salePrice: 12.99 },
   4: { inStock: false },
-  7: { onSale: true, salePrice: 15.99 },
+  7: { onSale: true, salePrice: 9.99 },
   14: { inStock: false },
 };
 
