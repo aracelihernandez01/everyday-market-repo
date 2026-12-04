@@ -190,6 +190,7 @@ async function loadProducts() {
         name: item.title,       // renaming API's "title" to our "name"
         price: item.price,
         category: item.category,
+        thumbnail: item.thumbnail,
         inStock: true,           // sensible default...
         onSale: false,           // ...overridden below if this id has one
         ...overrides,
@@ -276,15 +277,28 @@ function renderProducts(list) {
     // The button below already has data-id="..." and is already wired up
     // (scroll down to "Event wiring") to call cart.addItem() for you —
     // your job is making addItem() itself actually do something.
-    card.innerHTML = `
-      ${badgeHtml}
-      <h3 class="product-name">${escapeHtml(product.name)}</h3>
-      <p class="product-category">${escapeHtml(product.category)}</p>
-      <p class="product-price">${priceHtml}</p>
-      <button class="add-to-cart-btn" data-id="${product.id}" ${product.inStock ? "" : "disabled"}>
-        ${product.inStock ? "Add to Cart" : "Out of Stock"}
-      </button>
-    `;
+card.innerHTML = `
+  ${badgeHtml}
+  <img class="product-image"
+       src="${product.thumbnail}"
+       alt="${escapeHtml(product.name)}">
+
+  <h3 class="product-name">${escapeHtml(product.name)}</h3>
+
+  <p class="product-category">${escapeHtml(product.category)}</p>
+
+  <p class="product-price">${priceHtml}</p>
+
+  <p class="stock-status ${product.inStock ? "available" : "unavailable"}">
+    ${product.inStock ? "In Stock" : "Out of Stock"}
+  </p>
+
+  <button class="add-to-cart-btn"
+          data-id="${product.id}"
+          ${product.inStock ? "" : "disabled"}>
+    ${product.inStock ? "Add to Cart" : "Out of Stock"}
+  </button>
+`;
 
     productGrid.appendChild(card);
   });

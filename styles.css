@@ -390,3 +390,37 @@ textarea:focus {
     flex-basis: 100%;
   }
 }
+/* Product images and availability */
+
+.product-image {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  background: #fff5f8;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.stock-status {
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.available {
+  color: #38794b;
+}
+
+.unavailable {
+  color: #b83e58;
+}
+
+.badge-sale {
+  background: #a83e68;
+  color: white;
+}
+
+.price-sale {
+  color: #a83e68;
+  font-weight: bold;
+}
